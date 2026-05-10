@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&family=Playfair+Display:ital@1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --glass: rgba(255, 255, 255, 0.1);
+        --glass-border: rgba(255, 255, 255, 0.18);
+        --glass-hover: rgba(255, 255, 255, 0.16);
+        --text: #f0f0f0;
+        --text-muted: rgba(255, 255, 255, 0.5);
+        --accent: #7eb8f7;
+        --accent2: #a78bfa;
+        --danger: #f87171;
+        --success: #6ee7b7;
+        --blur: blur(18px);
+        --radius: 20px;
+      }
+      html,
+      body {
+        height: 100%;
+        font-family: "DM Sans", sans-serif;
+        color: var(--text);
+        overflow-x: hidden;
+      }
+      body {
+        background: #0a0f1e;
+        position: relative;
+      }
+
+      .bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.55;
+        animation: drift ease-in-out infinite alternate;
+      }
+      .orb1 {
+        width: 520px;
+        height: 520px;
+        background: #1a3a6e;
+        top: -120px;
+        left: -100px;
+        animation-duration: 14s;
+      }
+      .orb2 {
+        width: 420px;
+        height: 420px;
+        background: #2d1b69;
+        top: 30%;
+        right: -80px;
+        animation-duration: 18s;
+        animation-delay: -6s;
+      }
+      .orb3 {
+        width: 360px;
+        height: 360px;
+        background: #0d3340;
+        bottom: -80px;
+        left: 30%;
+        animation-duration: 16s;
+        animation-delay: -3s;
+      }
+      .orb4 {
+        width: 260px;
+        height: 260px;
+        background: #3b1f5e;
+        bottom: 10%;
+        left: 10%;
+        animation-duration: 20s;
+        animation-delay: -9s;
+      }
+      @keyframes drift {
+        from {
+          transform: translate(0, 0) scale(1);
+        }
+        to {
+          transform: translate(40px, 30px) scale(1.08);
+        }
+      }
+      .bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        background-size: 180px;
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        padding: 2rem 1.5rem 3rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 2rem;
+        opacity: 0;
+        animation: fadeUp 0.7s 0.1s forwards;
+      }
+      .greeting h1 {
+        font-size: clamp(1.4rem, 4vw, 2rem);
+        font-weight: 300;
+        letter-spacing: -0.01em;
+      }
+      .greeting h1 span {
+        color: var(--accent);
+        font-weight: 500;
+      }
+      .greeting p {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-top: 0.3rem;
+        letter-spacing: 0.05em;
+      }
+      .date-pill {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: var(--blur);
+        border-radius: 50px;
+        padding: 0.45rem 1.1rem;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 1.2rem;
+      }
+
+      .card {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: var(--blur);
+        -webkit-backdrop-filter: var(--blur);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          background 0.25s,
+          box-shadow 0.25s;
+        animation: fadeUp 0.7s forwards;
+      }
+      .card:hover {
+        background: var(--glass-hover);
+        box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+      }
+      .card-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+      }
+
+      .span-4 {
+        grid-column: span 4;
+      }
+      .span-5 {
+        grid-column: span 5;
+      }
+      .span-7 {
+        grid-column: span 7;
+      }
+      .span-8 {
+        grid-column: span 8;
+      }
+      .span-12 {
+        grid-column: span 12;
+      }
+      @media (max-width: 800px) {
+        .span-4,
+        .span-5,
+        .span-7,
+        .span-8 {
+          grid-column: span 12;
+        }
+      }
+
+      /* CLOCK */
+      .clock-card {
+        animation-delay: 0.15s;
+      }
+      .clock-time {
+        font-family: "DM Mono", monospace;
+        font-size: clamp(2.8rem, 6vw, 4.2rem);
+        font-weight: 300;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        color: #fff;
+      }
+      .clock-time .colon {
+        animation: blink 1s step-end infinite;
+        color: var(--accent);
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+      .clock-ampm {
+        font-size: 0.85rem;
+        color: var(--accent);
+        letter-spacing: 0.1em;
+        margin-top: 0.4rem;
+      }
+      .clock-day {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 1rem;
+        color: var(--text-muted);
+        margin-top: 0.6rem;
+      }
+
+      /* WEATHER */
+      .weather-card {
+        animation-delay: 0.25s;
+      }
+      .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .weather-icon {
+        font-size: 3rem;
+        line-height: 1;
+      }
+      .weather-temp {
+        font-size: 2.8rem;
+        font-weight: 300;
+        font-family: "DM Mono", monospace;
+        line-height: 1;
+      }
+      .weather-temp sup {
+        font-size: 1rem;
+        color: var(--text-muted);
+      }
+      .weather-desc {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-top: 0.5rem;
+        text-transform: capitalize;
+      }
+      .weather-location {
+        font-size: 0.75rem;
+        color: var(--accent);
+        margin-top: 0.25rem;
+        letter-spacing: 0.05em;
+      }
+      .weather-extra {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--glass-border);
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+      .weather-extra span {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+      .weather-loading {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+      .weather-error {
+        color: var(--danger);
+        font-size: 0.82rem;
+      }
+      .unit-toggle {
+        display: flex;
+        gap: 0.4rem;
+        margin-top: 0.8rem;
+      }
+      .unit-btn {
+        background: none;
+        border: 1px solid var(--glass-border);
+        border-radius: 50px;
+        color: var(--text-muted);
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: "DM Sans", sans-serif;
+      }
+      .unit-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #0a0f1e;
+        font-weight: 500;
+      }
+
+      /* TODO */
+      .todo-card {
+        animation-delay: 0.35s;
+      }
+      .todo-input-row {
+        display: flex;
+        gap: 0.6rem;
+        margin-bottom: 1rem;
+      }
+      .todo-input {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid var(--glass-border);
+        border-radius: 10px;
+        padding: 0.55rem 0.9rem;
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.88rem;
+        outline: none;
+        transition: border 0.2s;
+      }
+      .todo-input::placeholder {
+        color: var(--text-muted);
+      }
+      .todo-input:focus {
+        border-color: var(--accent);
+      }
+      .btn-add {
+        background: var(--accent);
+        border: none;
+        border-radius: 10px;
+        color: #0a0f1e;
+        font-size: 1.4rem;
+        width: 38px;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+      }
+      .btn-add:hover {
+        background: #a8d4ff;
+        transform: scale(1.08);
+      }
+      .todo-filters {
+        display: flex;
+        gap: 0.4rem;
+        margin-bottom: 0.8rem;
+      }
+      .filter-btn {
+        background: none;
+        border: 1px solid var(--glass-border);
+        border-radius: 50px;
+        color: var(--text-muted);
+        font-size: 0.7rem;
+        padding: 0.22rem 0.7rem;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        transition: all 0.2s;
+      }
+      .filter-btn.active {
+        background: var(--accent2);
+        border-color: var(--accent2);
+        color: #fff;
+      }
+      .todo-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        max-height: 280px;
+        overflow-y: auto;
+        padding-right: 0.2rem;
+      }
+      .todo-list::-webkit-scrollbar {
+        width: 3px;
+      }
+      .todo-list::-webkit-scrollbar-thumb {
+        background: var(--glass-border);
+        border-radius: 3px;
+      }
+      .todo-item {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid transparent;
+        border-radius: 10px;
+        padding: 0.6rem 0.8rem;
+        transition:
+          background 0.2s,
+          opacity 0.3s;
+      }
+      .todo-item:hover {
+        background: rgba(255, 255, 255, 0.09);
+        border-color: var(--glass-border);
+      }
+      .todo-item.done {
+        opacity: 0.45;
+      }
+      .todo-check {
+        width: 18px;
+        height: 18px;
+        border: 1.5px solid var(--glass-border);
+        border-radius: 50%;
+        flex-shrink: 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+      }
+      .todo-item.done .todo-check {
+        background: var(--success);
+        border-color: var(--success);
+      }
+      .todo-check::after {
+        content: "";
+        display: none;
+        width: 5px;
+        height: 8px;
+        border: 2px solid #0a0f1e;
+        border-top: none;
+        border-left: none;
+        transform: rotate(45deg) translateY(-1px);
+      }
+      .todo-item.done .todo-check::after {
+        display: block;
+      }
+      .todo-text {
+        flex: 1;
+        font-size: 0.88rem;
+        line-height: 1.4;
+        word-break: break-word;
+      }
+      .todo-item.done .todo-text {
+        text-decoration: line-through;
+      }
+      .todo-del {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        cursor: pointer;
+        opacity: 0;
+        transition:
+          opacity 0.2s,
+          color 0.2s;
+        padding: 0.1rem 0.3rem;
+      }
+      .todo-item:hover .todo-del {
+        opacity: 1;
+      }
+      .todo-del:hover {
+        color: var(--danger);
+      }
+      .todo-empty {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.83rem;
+        padding: 1.5rem 0;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+      }
+      .todo-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 0.8rem;
+        font-size: 0.72rem;
+        color: var(--text-muted);
+      }
+      .clear-btn {
+        background: none;
+        border: none;
+        color: var(--danger);
+        font-size: 0.72rem;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        opacity: 0.7;
+        transition: opacity 0.2s;
+      }
+      .clear-btn:hover {
+        opacity: 1;
+      }
+
+      /* NOTES */
+      .notes-card {
+        animation-delay: 0.45s;
+      }
+      .notes-area {
+        width: 100%;
+        min-height: 160px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.9rem;
+        line-height: 1.7;
+        resize: vertical;
+        outline: none;
+        transition: border 0.2s;
+      }
+      .notes-area::placeholder {
+        color: var(--text-muted);
+        font-style: italic;
+      }
+      .notes-area:focus {
+        border-color: var(--accent2);
+      }
+      .notes-footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 0.6rem;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+      }
+      .notes-saved {
+        color: var(--success);
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      .notes-saved.show {
+        opacity: 1;
+      }
+
+      /* QUOTE */
+      .quote-card {
+        animation-delay: 0.55s;
+        text-align: center;
+      }
+      .quote-text {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.7;
+      }
+      .quote-author {
+        font-size: 0.72rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent2);
+        margin-top: 0.6rem;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="orb orb4"></div>
+    </div>
+
+    <div class="page">
+      <header>
+        <div class="greeting">
+          <h1>Good <span id="period">morning</span> &#128075;</h1>
+          <p id="headerDate">Loading...</p>
+        </div>
+        <div class="date-pill" id="datePill">&#8212;</div>
+      </header>
+
+      <div class="grid">
+        <!-- CLOCK -->
+        <div class="card clock-card span-4">
+          <div class="card-label">Local Time</div>
+          <div class="clock-time">
+            <span id="ch">00</span><span class="colon">:</span
+            ><span id="cm">00</span><span class="colon">:</span
+            ><span id="cs">00</span>
+          </div>
+          <div class="clock-ampm" id="ampm">AM</div>
+          <div class="clock-day" id="clockDay">Sunday</div>
+        </div>
+
+        <!-- WEATHER -->
+        <div class="card weather-card span-8">
+          <div class="card-label">
+            Weather &middot; <span id="wCity">Detecting location&hellip;</span>
+          </div>
+          <div id="weatherContent">
+            <p class="weather-loading">&#9203; Fetching weather&hellip;</p>
+          </div>
+          <div class="unit-toggle">
+            <button class="unit-btn active" id="btnC" onclick="setUnit('C')">
+              &#176;C
+            </button>
+            <button class="unit-btn" id="btnF" onclick="setUnit('F')">
+              &#176;F
+            </button>
+          </div>
+        </div>
+
+        <!-- TODO -->
+        <div class="card todo-card span-7">
+          <div class="card-label">To-Do</div>
+          <div class="todo-input-row">
+            <input
+              class="todo-input"
+              id="todoInput"
+              placeholder="Add a task&hellip;"
+              onkeydown="todoKeydown(event)"
+            />
+            <button class="btn-add" onclick="addTodo()" title="Add">+</button>
+          </div>
+          <div class="todo-filters">
+            <button class="filter-btn active" onclick="setFilter('all', this)">
+              All
+            </button>
+            <button class="filter-btn" onclick="setFilter('active', this)">
+              Active
+            </button>
+            <button class="filter-btn" onclick="setFilter('done', this)">
+              Done
+            </button>
+          </div>
+          <ul class="todo-list" id="todoList"></ul>
+          <div class="todo-footer">
+            <span id="todoCount">0 tasks</span>
+            <button class="clear-btn" onclick="clearDone()">Clear done</button>
+          </div>
+        </div>
+
+        <!-- NOTES -->
+        <div class="card notes-card span-5">
+          <div class="card-label">Quick Notes</div>
+          <textarea
+            class="notes-area"
+            id="notesArea"
+            placeholder="Jot something down&hellip;"
+            oninput="saveNotes()"
+          ></textarea>
+          <div class="notes-footer">
+            <span id="noteChars">0 chars</span>
+            <span class="notes-saved" id="notesSaved">&#10003; Saved</span>
+          </div>
+        </div>
+
+        <!-- QUOTE -->
+        <div class="card quote-card span-12">
+          <p class="quote-text" id="quoteText">Loading quote&hellip;</p>
+          <p class="quote-author" id="quoteAuthor"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // QUOTES
+      const quotes = [
+        {
+          text: "The secret of getting ahead is getting started.",
+          author: "Mark Twain",
+        },
+        {
+          text: "It does not matter how slowly you go as long as you do not stop.",
+          author: "Confucius",
+        },
+        {
+          text: "Don't watch the clock; do what it does. Keep going.",
+          author: "Sam Levenson",
+        },
+        {
+          text: "You are never too old to set another goal or to dream a new dream.",
+          author: "C.S. Lewis",
+        },
+        {
+          text: "Believe you can and you're halfway there.",
+          author: "Theodore Roosevelt",
+        },
+        {
+          text: "Small steps every day lead to big results.",
+          author: "Unknown",
+        },
+        {
+          text: "Focus on the journey, not the destination.",
+          author: "Greg Anderson",
+        },
+        {
+          text: "Discipline is choosing between what you want now and what you want most.",
+          author: "Abraham Lincoln",
+        },
+        {
+          text: "Wake up with determination. Go to bed with satisfaction.",
+          author: "Unknown",
+        },
+        {
+          text: "Your time is limited, don't waste it living someone else's life.",
+          author: "Steve Jobs",
+        },
+      ];
+      const q = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById("quoteText").textContent = '"' + q.text + '"';
+      document.getElementById("quoteAuthor").textContent = "— " + q.author;
+
+      // CLOCK
+      const days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      const months = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+      ];
+
+      function updateClock() {
+        const now = new Date();
+        let h = now.getHours(),
+          m = now.getMinutes(),
+          s = now.getSeconds();
+        const ampm = h >= 12 ? "PM" : "AM";
+        h = h % 12 || 12;
+        document.getElementById("ch").textContent = String(h).padStart(2, "0");
+        document.getElementById("cm").textContent = String(m).padStart(2, "0");
+        document.getElementById("cs").textContent = String(s).padStart(2, "0");
+        document.getElementById("ampm").textContent = ampm;
+        document.getElementById("clockDay").textContent = days[now.getDay()];
+        const hr = now.getHours();
+        document.getElementById("period").textContent =
+          hr < 12 ? "morning" : hr < 17 ? "afternoon" : "evening";
+        const dateStr =
+          days[now.getDay()] +
+          ", " +
+          months[now.getMonth()] +
+          " " +
+          now.getDate() +
+          " " +
+          now.getFullYear();
+        document.getElementById("datePill").textContent = dateStr;
+        document.getElementById("headerDate").textContent = dateStr;
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // WEATHER
+      let weatherRaw = null;
+      let currentUnit = "C";
+
+      function setUnit(u) {
+        currentUnit = u;
+        document.getElementById("btnC").classList.toggle("active", u === "C");
+        document.getElementById("btnF").classList.toggle("active", u === "F");
+        if (weatherRaw) renderWeatherFromRaw(weatherRaw);
+      }
+
+      function toF(c) {
+        return Math.round((c * 9) / 5 + 32);
+      }
+
+      function renderWeatherFromRaw(d) {
+        const tempDisplay = currentUnit === "C" ? d.tempC : toF(d.tempC);
+        const feelsDisplay = currentUnit === "C" ? d.feelsC : toF(d.feelsC);
+        document.getElementById("weatherContent").innerHTML =
+          '<div class="weather-main">' +
+          '<div class="weather-icon">' +
+          d.icon +
+          "</div>" +
+          '<div><div class="weather-temp">' +
+          tempDisplay +
+          "<sup>&deg;" +
+          currentUnit +
+          "</sup></div></div>" +
+          "</div>" +
+          '<div class="weather-desc">' +
+          d.desc +
+          "</div>" +
+          '<div class="weather-extra">' +
+          "<span>&#128167; " +
+          d.hum +
+          "%</span>" +
+          "<span>&#128168; " +
+          d.wind +
+          " km/h</span>" +
+          "<span>&#127777;&#65039; Feels " +
+          feelsDisplay +
+          "&deg;" +
+          currentUnit +
+          "</span>" +
+          "</div>";
+      }
+
+      function fetchWeather(lat, lon) {
+        fetch(
+          "https://nominatim.openstreetmap.org/reverse?lat=" +
+            lat +
+            "&lon=" +
+            lon +
+            "&format=json",
+        )
+          .then((r) => r.json())
+          .then((geo) => {
+            const city =
+              geo.address.city ||
+              geo.address.town ||
+              geo.address.state ||
+              "Your Location";
+            document.getElementById("wCity").textContent = city;
+          })
+          .catch(function () {});
+
+        const url =
+          "https://api.open-meteo.com/v1/forecast?latitude=" +
+          lat +
+          "&longitude=" +
+          lon +
+          "&current_weather=true&hourly=relativehumidity_2m,apparent_temperature,windspeed_10m&timezone=auto&forecast_days=1";
+
+        fetch(url)
+          .then((r) => r.json())
+          .then(function (data) {
+            const cw = data.current_weather;
+            const hour = new Date().getHours();
+            const hum = data.hourly.relativehumidity_2m[hour] || "--";
+            const feels =
+              data.hourly.apparent_temperature[hour] || cw.temperature;
+            const wind = Math.round(cw.windspeed);
+
+            const wmoIcons = {
+              0: "☀️",
+              1: "🌤️",
+              2: "⛅",
+              3: "☁️",
+              45: "🌫️",
+              48: "🌫️",
+              51: "🌦️",
+              53: "🌦️",
+              55: "🌧️",
+              61: "🌧️",
+              63: "🌧️",
+              65: "🌧️",
+              71: "❄️",
+              73: "❄️",
+              75: "❄️",
+              80: "🌦️",
+              81: "🌧️",
+              82: "⛈️",
+              95: "⛈️",
+              96: "⛈️",
+              99: "⛈️",
+            };
+            const wmoCodes = {
+              0: "Clear sky",
+              1: "Mainly clear",
+              2: "Partly cloudy",
+              3: "Overcast",
+              45: "Foggy",
+              48: "Icy fog",
+              51: "Light drizzle",
+              53: "Drizzle",
+              55: "Heavy drizzle",
+              61: "Slight rain",
+              63: "Moderate rain",
+              65: "Heavy rain",
+              71: "Slight snow",
+              73: "Snowfall",
+              75: "Heavy snow",
+              80: "Rain showers",
+              81: "Rain showers",
+              82: "Heavy showers",
+              95: "Thunderstorm",
+              96: "Thunderstorm",
+              99: "Thunderstorm",
+            };
+            const code = cw.weathercode;
+            weatherRaw = {
+              tempC: Math.round(cw.temperature),
+              feelsC: Math.round(feels),
+              hum: hum,
+              wind: wind,
+              icon: wmoIcons[code] || "🌡️",
+              desc: wmoCodes[code] || "Unknown",
+            };
+            renderWeatherFromRaw(weatherRaw);
+          })
+          .catch(function () {
+            document.getElementById("weatherContent").innerHTML =
+              '<p class="weather-error">Could not load weather.</p>';
+          });
+      }
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            fetchWeather(pos.coords.latitude, pos.coords.longitude);
+          },
+          function () {
+            document.getElementById("wCity").textContent = "Phnom Penh";
+            fetchWeather(11.5564, 104.9282);
+          },
+        );
+      } else {
+        fetchWeather(11.5564, 104.9282);
+      }
+
+      // Safe storage wrapper (falls back to in-memory if localStorage blocked)
+      var _mem = {};
+      var store = {
+        get: function (k) {
+          try {
+            return localStorage.getItem(k);
+          } catch (e) {
+            return _mem[k] || null;
+          }
+        },
+        set: function (k, v) {
+          try {
+            localStorage.setItem(k, v);
+          } catch (e) {
+            _mem[k] = v;
+          }
+        },
+      };
+
+      // TODO
+      let todos = [];
+      try {
+        todos = JSON.parse(store.get("dash_todos") || "[]");
+      } catch (e) {}
+      let todoFilter = "all";
+
+      function saveTodos() {
+        store.set("dash_todos", JSON.stringify(todos));
+      }
+      function todoKeydown(e) {
+        if (e.key === "Enter") addTodo();
+      }
+
+      function addTodo() {
+        var val = document.getElementById("todoInput").value.trim();
+        if (!val) return;
+        todos.unshift({ id: Date.now(), text: val, done: false });
+        document.getElementById("todoInput").value = "";
+        saveTodos();
+        renderTodos();
+      }
+
+      function toggleTodo(id) {
+        todos = todos.map(function (t) {
+          return t.id === id ? Object.assign({}, t, { done: !t.done }) : t;
+        });
+        saveTodos();
+        renderTodos();
+      }
+
+      function deleteTodo(id) {
+        todos = todos.filter(function (t) {
+          return t.id !== id;
+        });
+        saveTodos();
+        renderTodos();
+      }
+
+      function clearDone() {
+        todos = todos.filter(function (t) {
+          return !t.done;
+        });
+        saveTodos();
+        renderTodos();
+      }
+
+      function setFilter(f, btn) {
+        todoFilter = f;
+        document.querySelectorAll(".filter-btn").forEach(function (b) {
+          b.classList.remove("active");
+        });
+        btn.classList.add("active");
+        renderTodos();
+      }
+
+      function escHtml(s) {
+        return s
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function renderTodos() {
+        var list = document.getElementById("todoList");
+        var visible = todos;
+        if (todoFilter === "active")
+          visible = todos.filter(function (t) {
+            return !t.done;
+          });
+        if (todoFilter === "done")
+          visible = todos.filter(function (t) {
+            return t.done;
+          });
+        if (visible.length === 0) {
+          list.innerHTML =
+            '<div class="todo-empty">' +
+            (todoFilter === "done"
+              ? "Nothing completed yet."
+              : "All clear! Add a task above.") +
+            "</div>";
+        } else {
+          list.innerHTML = visible
+            .map(function (t) {
+              return (
+                '<li class="todo-item ' +
+                (t.done ? "done" : "") +
+                '">' +
+                '<div class="todo-check" onclick="toggleTodo(' +
+                t.id +
+                ')"></div>' +
+                '<span class="todo-text">' +
+                escHtml(t.text) +
+                "</span>" +
+                '<button class="todo-del" onclick="deleteTodo(' +
+                t.id +
+                ')" title="Delete">&times;</button>' +
+                "</li>"
+              );
+            })
+            .join("");
+        }
+        var active = todos.filter(function (t) {
+          return !t.done;
+        }).length;
+        document.getElementById("todoCount").textContent =
+          active + " task" + (active !== 1 ? "s" : "") + " left";
+      }
+      renderTodos();
+
+      // NOTES
+      var notesTimer;
+      var notesArea = document.getElementById("notesArea");
+      var notesSaved = document.getElementById("notesSaved");
+      notesArea.value = store.get("dash_notes") || "";
+      updateNoteChars();
+
+      function saveNotes() {
+        updateNoteChars();
+        clearTimeout(notesTimer);
+        notesTimer = setTimeout(function () {
+          store.set("dash_notes", notesArea.value);
+          notesSaved.classList.add("show");
+          setTimeout(function () {
+            notesSaved.classList.remove("show");
+          }, 1800);
+        }, 600);
+      }
+
+      function updateNoteChars() {
+        document.getElementById("noteChars").textContent =
+          notesArea.value.length + " chars";
+      }
+    </script>
+  </body>
+</html>
